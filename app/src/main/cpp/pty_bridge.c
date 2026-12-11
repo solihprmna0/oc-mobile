@@ -1,4 +1,5 @@
 #include <jni.h>
+#include <stdint.h>
 #include <pty.h>
 #include <termios.h>
 #include <sys/ioctl.h>

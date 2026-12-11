@@ -333,7 +333,7 @@ class LocalPty private constructor(
             // Inherit the host process env first (ANDROID_ROOT, ANDROID_DATA, …:
             // the native execve child gets *only* this map), then our defaults,
             // then whatever the caller explicitly passes wins.
-            merged.putAll(runCatching { System.getenv() }.getOrDefault(emptyMap()))
+            merged.putAll(runCatching { System.getenv() }.getOrNull() ?: emptyMap())
             merged["HOME"] = effectiveCwd
             merged["TERM"] = "xterm-256color"
             merged["PATH"] = "$effectiveCwd/bin:/system/bin:/system/xbin"

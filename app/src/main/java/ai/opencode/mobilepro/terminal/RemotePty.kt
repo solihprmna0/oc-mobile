@@ -11,7 +11,6 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import okhttp3.Request
@@ -21,8 +20,6 @@ import okhttp3.WebSocketListener
 import okio.ByteString
 import java.io.IOException
 import java.util.concurrent.atomic.AtomicBoolean
-import kotlin.coroutines.resume
-import kotlin.coroutines.resumeWithException
 
 /**
  * Live connection to a remote (server-side) pseudoterminal.
@@ -161,6 +158,10 @@ class RemotePtyClient(
 
         private suspend fun tryOpenOnce(): Boolean {
             if (closedFlag.get() || !scope.isActive) return false
+            // Reset per-attempt: without this, a reconnect would report success
+            // from the previous connection before the new socket even opens.
+            connectMutex.lock()
+            try { connectedOnce = false } finally { connectMutex.unlock() }
             val wsUrl = try {
                 buildWebSocketUrl()
             } catch (e: Exception) {
