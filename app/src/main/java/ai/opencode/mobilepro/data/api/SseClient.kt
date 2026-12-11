@@ -15,11 +15,12 @@ import okhttp3.sse.EventSources
 import java.util.concurrent.TimeUnit
 
 fun sseEvents(profile: ServerProfile, isV2: Boolean, directory: String? = null): Flow<SseEvent> = channelFlow {
-    try {
     var backoffMs = 1_000L
     val maxBackoffMs = 30_000L
 
-    // Local client mirroring OpenCodeApi auth (Basic when password non-blank)
+    // Local client mirroring OpenCodeApi auth (Basic when password non-blank).
+    // Declared OUTSIDE the try/finally below: a local declared inside `try`
+    // is not visible in `finally` in Kotlin ("Unresolved reference 'client'").
     val client = OkHttpClient.Builder()
         .connectTimeout(15, TimeUnit.SECONDS)
         .readTimeout(0, TimeUnit.SECONDS) // SSE stream: no read timeout
@@ -42,6 +43,7 @@ fun sseEvents(profile: ServerProfile, isV2: Boolean, directory: String? = null):
         attemptUrl += "?directory=" + java.net.URLEncoder.encode(directory, "UTF-8")
     }
 
+    try {
     while (isActive) {
         // Latch completed on failure/close; awaited below so collector suspends (not polls).
         val done = CompletableDeferred<Unit>()
