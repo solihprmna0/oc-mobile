@@ -140,7 +140,7 @@ object DatabaseFactory {
 
     fun create(ctx: Context): OpenCodeDatabase {
         return instance ?: synchronized(this) {
-            instance ?: Room.inMemoryDatabaseBuilder(ctx, OpenCodeDatabase::class.java)
+            instance ?: Room.databaseBuilder(ctx, OpenCodeDatabase::class.java, "opencode-cache.db")
                 .allowMainThreadQueries()
                 .build()
                 .also { instance = it }
@@ -148,6 +148,6 @@ object DatabaseFactory {
     }
 
     fun resetForTest() {
-        synchronized(this) { instance = null }
+        synchronized(this) { instance?.close(); instance = null }
     }
 }

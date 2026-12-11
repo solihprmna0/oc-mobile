@@ -34,7 +34,6 @@ class OpenCodeApi(val profile: ServerProfile, val rootDirectory: String? = null)
         .build()
 
     private fun isV2(): Boolean = cachedIsV2 ?: true
-    private fun prefix(): String = if (isV2()) "/api" else ""
 
     private fun url(path: String): String {
         // path expected to start with / when V2-normalized, or given without prefix handling by caller
@@ -77,10 +76,6 @@ class OpenCodeApi(val profile: ServerProfile, val rootDirectory: String? = null)
         val data = obj["data"]
         if (data != null) return data
         return el
-    }
-
-    private fun ensureSuccess(code: Int, body: String) {
-        if (code !in 200..299) throw IOException("HTTP $code: ${body.take(500)}")
     }
 
     private suspend fun getJson(path: String, directory: String? = null, extraHeaders: Map<String, String> = emptyMap()): JsonElement? {
@@ -288,7 +283,7 @@ class OpenCodeApi(val profile: ServerProfile, val rootDirectory: String? = null)
             else -> obj.s("status")
         }
         val inputStr = when {
-            stateObj?.get("input") != null -> stateObj.get("input").toString()
+            stateObj?.get("input") != null -> stateObj?.get("input").toString()
             obj.get("input") != null -> obj.get("input").toString()
             else -> null
         }
