@@ -127,15 +127,8 @@ class OpenCodeApi(val profile: ServerProfile, val rootDirectory: String? = null)
     private suspend fun probeProtocol(): Boolean {
         // V2 probe: GET /api/info
         try {
-            val (code, body) = rawProbe("/api/info")
-            if (code in 200..299) {
-                val el = parseElement(body)
-                val unwrapped = unwrap(el) as? JsonObject
-                val hasVersion = unwrapped?.get("version") != null
-                val hasUrls = unwrapped?.get("urls") != null
-                if (hasVersion || hasUrls || el != null) return true
-                return true
-            }
+            val (code, _) = rawProbe("/api/info")
+            if (code in 200..299) return true
         } catch (_: Exception) {
         }
         // V1 probe
@@ -513,18 +506,10 @@ class OpenCodeApi(val profile: ServerProfile, val rootDirectory: String? = null)
         } catch (_: Exception) { false }
     }
 
-    fun undoLast(sessionID: String): Boolean {
-        // Alias per CONTRACT: "revert(...): Boolean / undoLast(...): Boolean alias acceptable if both present — provide both"
-        // undoLast is non-suspend in contract sketch but must dispatch async work; run synchronously via blocking call on IO thread best-effort.
-        // We implement as fire-and-forget using a dedicated thread so callers on UI don't block, returning true optimistically if dispatch succeeds.
-        return try {
-            Thread {
-                try {
-                    kotlinx.coroutines.runBlocking { revert(sessionID) }
-                } catch (_: Exception) { }
-            }.apply { isDaemon = true }.start()
-            true
-        } catch (_: Exception) { false }
+    suspend fun undoLast(sessionID: String): Boolean {
+        // Alias for revert() per CONTRACT. Suspend (not fire-and-forget
+        // thread) so callers observe the real result instead of optimistic true.
+        return runCatching { revert(sessionID) }.getOrDefault(false)
     }
 
     // ---------- agents / providers / models ----------
@@ -772,17 +757,15 @@ class OpenCodeApi(val profile: ServerProfile, val rootDirectory: String? = null)
                 if (s.tokensInput != 0L) perDayInput[day] = (perDayInput[day] ?: 0L) + s.tokensInput
                 if (s.tokensOutput != 0L) perDayOutput[day] = (perDayOutput[day] ?: 0L) + s.tokensOutput
             }
-            // Enrich per-model / per-day from messages (bounded, best-effort)
+            // Seed per-day buckets for days that have assistant activity
+            // (best-effort; per-day token values stay 0 — ChatMessage carries
+            // no token fields, so honest 0s beat fabricated numbers).
             for (s in sessions.take(50)) {
                 try {
                     val msgs = listMessages(s.id, 100)
                     msgs.forEach { m ->
                         if (m.role == "assistant") {
                             val day = dayKey(m.timeCreated)
-                            // ChatMessage has no token fields in contract; per-model approximated by counting assistant messages weighted by session tokens is misleading.
-                            // Instead attribute session tokens proportionally is complex; keep perModel from session-level if model known on message.
-                            val modelKey = m.modelID?.let { mid -> listOfNotNull(m.providerID, mid).joinToString("/") } ?: m.agent ?: "unknown"
-                            // Only count messages (not tokens) fallback would corrupt token totals, so perModel tracks token-ish via session totals assigned once per session below.
                             perDayInput.getOrPut(day) { 0L }
                             perDayOutput.getOrPut(day) { 0L }
                         }

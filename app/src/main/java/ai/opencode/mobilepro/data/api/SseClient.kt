@@ -15,6 +15,7 @@ import okhttp3.sse.EventSources
 import java.util.concurrent.TimeUnit
 
 fun sseEvents(profile: ServerProfile, isV2: Boolean, directory: String? = null): Flow<SseEvent> = channelFlow {
+    try {
     var backoffMs = 1_000L
     val maxBackoffMs = 30_000L
 
@@ -86,9 +87,11 @@ fun sseEvents(profile: ServerProfile, isV2: Boolean, directory: String? = null):
         delay(backoffMs)
         backoffMs = (backoffMs * 2).coerceAtMost(maxBackoffMs)
     }
-    // Runs even when the flow is cancelled mid-loop (finally of channelFlow
-    // block) — otherwise the OkHttp dispatcher threads leak on every restart.
-    client.dispatcher.executorService.shutdown()
+    } finally {
+        // Runs even when the flow is cancelled mid-loop — otherwise the
+        // OkHttp dispatcher threads leak on every restart of the SSE flow.
+        client.dispatcher.executorService.shutdown()
+    }
 }
 
 private fun directoryHeaderValueForSse(directory: String): String {
