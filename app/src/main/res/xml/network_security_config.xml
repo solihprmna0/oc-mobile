@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Allow cleartext to LAN/VPS servers the user explicitly adds (opencode serve on LAN).
+     HTTPS remains preferred; cleartext is only for user-configured http:// profiles. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

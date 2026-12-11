@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">OpenCode Mobile Pro</string>
+    <string name="app_name_short">OpenCode Pro</string>
+
+    <!-- Tabs / navigation -->
+    <string name="tab_chat">Chat</string>
+    <string name="tab_sessions">Sessions</string>
+    <string name="tab_terminal">Terminal</string>
+    <string name="tab_files">Files</string>
+    <string name="tab_dashboard">Dashboard</string>
+    <string name="tab_settings">Settings</string>
+
+    <!-- Status -->
+    <string name="status_connected">Connected</string>
+    <string name="status_disconnected">Disconnected</string>
+    <string name="status_connecting">Connecting…</string>
+    <string name="status_reconnecting">Reconnecting…</string>
+    <string name="status_offline_cache">Offline (cached)</string>
+    <string name="server_switcher">Server</string>
+    <string name="no_server_selected">No server selected</string>
+    <string name="add_server_first">Add a server to get started</string>
+
+    <!-- Pairing / servers -->
+    <string name="pair_hint">Paste pairing link/code from `opencode pair --remote`, or scan QR</string>
+    <string name="pair_button">Pair</string>
+    <string name="pair_paste_label">Pairing link or code</string>
+    <string name="pair_scan">Scan QR</string>
+    <string name="pair_success">Paired with %1$s</string>
+    <string name="pair_failed">Pairing failed. Check the link/code and server reachability.</string>
+    <string name="pair_expired">This pairing code has expired or was already used.</string>
+    <string name="add_server_manual">Add server manually</string>
+    <string name="server_name">Name</string>
+    <string name="server_name_hint">e.g. My VPS</string>
+    <string name="server_url">Server URL</string>
+    <string name="server_url_hint">https://your-server:4096 or http://192.168.1.10:4096</string>
+    <string name="server_password">Password (OPENCODE_SERVER_PASSWORD)</string>
+    <string name="server_username">Username</string>
+    <string name="server_add">Add server</string>
+    <string name="server_delete">Delete</string>
+    <string name="server_edit">Edit</string>
+    <string name="server_set_active">Use this server</string>
+    <string name="server_test">Test connection</string>
+    <string name="server_test_ok">Connection OK (%1$s)</string>
+    <string name="server_test_failed">Cannot reach server</string>
+    <string name="servers_title">Servers</string>
+    <string name="servers_empty">No servers yet. Pair or add one manually.</string>
+
+    <!-- Chat / composer -->
+    <string name="composer_hint">Message OpenCode… (@file, /command)</string>
+    <string name="send">Send</string>
+    <string name="steer">Steer</string>
+    <string name="queue">Queue</string>
+    <string name="interrupt">Stop</string>
+    <string name="attach">Attach file</string>
+    <string name="voice">Voice input</string>
+    <string name="attach_image">Attach image</string>
+    <string name="compact">Compact session</string>
+    <string name="compact_done">Session compacted</string>
+    <string name="undo">Undo last change</string>
+    <string name="redo_hint">Revert commit</string>
+    <string name="models">Models</string>
+    <string name="agents">Agents</string>
+    <string name="slash_pair">Pair a server</string>
+    <string name="slash_new">New session</string>
+    <string name="slash_fork">Fork session</string>
+    <string name="slash_archive">Archive session</string>
+    <string name="slash_diff">Show diff</string>
+    <string name="no_active_session">Select or create a session</string>
+    <string name="thinking">Thinking…</string>
+    <string name="tool_running">Running…</string>
+    <string name="tool_output_expand">Show output</string>
+    <string name="tool_output_collapse">Hide output</string>
+    <string name="subagents">Sub-agents</string>
+    <string name="subagents_empty">No sub-agent sessions yet</string>
+    <string name="open_subagent">Open sub-agent</string>
+    <string name="parent_session">Parent session</string>
+    <string name="back_to_parent">Back to parent</string>
+    <string name="message_copied">Copied</string>
+    <string name="copy_message">Copy</string>
+
+    <!-- Permissions -->
+    <string name="permission_title">Permission requested</string>
+    <string name="permission_body">Agent wants to use %1$s</string>
+    <string name="approve">Approve</string>
+    <string name="reject">Reject</string>
+    <string name="always_allow">Always allow</string>
+    <string name="notif_approve">Approve</string>
+    <string name="notif_reject">Reject</string>
+    <string name="notif_always">Always</string>
+    <string name="notif_permission_title">Tool permission needed</string>
+    <string name="notif_permission_body">%1$s in session %2$s</string>
+    <string name="notif_running_title">OpenCode Mobile Pro</string>
+    <string name="notif_running_body">Connected to %1$s</string>
+    <string name="permission_approved_toast">Approved</string>
+    <string name="permission_rejected_toast">Rejected</string>
+
+    <!-- Sessions -->
+    <string name="sessions_empty">No sessions yet</string>
+    <string name="sessions_search_hint">Search sessions…</string>
+    <string name="new_session">New session</string>
+    <string name="fork">Fork</string>
+    <string name="archive">Archive</string>
+    <string name="unarchive">Unarchive</string>
+    <string name="delete">Delete</string>
+    <string name="export">Export</string>
+    <string name="open">Open</string>
+    <string name="session_exported">Exported to downloads</string>
+    <string name="session_deleted">Session deleted</string>
+    <string name="session_archived">Session archived</string>
+    <string name="session_forked">Session forked</string>
+    <string name="show_archived">Show archived</string>
+    <string name="untitled_session">Untitled session</string>
+    <string name="session_directory">Workspace</string>
+
+    <!-- Terminal -->
+    <string name="terminal_vps">Terminal VPS</string>
+    <string name="terminal_local">Local Terminal</string>
+    <string name="terminal_title_vps">Remote Terminal (Server)</string>
+    <string name="terminal_title_local">Local Terminal (Phone)</string>
+    <string name="terminal_connecting">Connecting to terminal…</string>
+    <string name="terminal_connected">Terminal connected</string>
+    <string name="terminal_disconnected">Terminal disconnected</string>
+    <string name="terminal_reconnect">Reconnect</string>
+    <string name="terminal_clear">Clear</string>
+    <string name="terminal_restart">Restart shell</string>
+    <string name="terminal_hint_local">Local shell in app storage. ssh/curl/ping work here.</string>
+    <string name="terminal_hint_vps">Shell attached to the connected OpenCode server workspace.</string>
+    <string name="terminal_local_unavailable">Local shell unavailable on this device. Try installing Termux for full Linux environment.</string>
+    <string name="extra_keys">Extra keys</string>
+    <string name="extra_keys_edit_hint">Comma-separated keys, e.g. ESC,TAB,CTRL,ALT</string>
+    <string name="terminal_theme">Terminal theme</string>
+    <string name="term_theme_catppuccin">Catppuccin</string>
+    <string name="term_theme_dracula">Dracula</string>
+    <string name="term_theme_tokyonight">Tokyo Night</string>
+    <string name="term_theme_gruvbox">Gruvbox</string>
+    <string name="pinch_zoom_hint">Pinch to zoom terminal text</string>
+
+    <!-- Files -->
+    <string name="files_title">Files</string>
+    <string name="files_empty">Empty directory</string>
+    <string name="files_up">Up one level</string>
+    <string name="file_read_failed">Could not read file</string>
+    <string name="file_save">Save</string>
+    <string name="file_saved">File saved</string>
+    <string name="file_conflict_title">File changed on server</string>
+    <string name="file_conflict_body">This file was modified since you opened it. Reload before saving to avoid overwriting changes.</string>
+    <string name="file_reload">Reload</string>
+    <string name="file_overwrite">Overwrite anyway</string>
+    <string name="diff_title">Changes</string>
+    <string name="diff_empty">No changes in this session</string>
+    <string name="find_hint">Find files…</string>
+
+    <!-- Dashboard / usage -->
+    <string name="usage_title">Token &amp; Cost Analytics</string>
+    <string name="usage_total_cost">Total cost</string>
+    <string name="usage_input">Input tokens</string>
+    <string name="usage_output">Output tokens</string>
+    <string name="usage_reasoning">Reasoning tokens</string>
+    <string name="usage_sessions">Sessions</string>
+    <string name="usage_per_model">Per model</string>
+    <string name="usage_per_day">Per day</string>
+    <string name="range_1h">1D</string>
+    <string name="range_7h">7D</string>
+    <string name="range_30h">30D</string>
+    <string name="usage_refresh">Refresh usage</string>
+    <string name="usage_empty">No usage data yet</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="section_appearance">Appearance</string>
+    <string name="section_connection">Connection &amp; Servers</string>
+    <string name="section_terminal">Terminal</string>
+    <string name="section_data">Data &amp; Backup</string>
+    <string name="language">Language</string>
+    <string name="lang_system">Follow system</string>
+    <string name="lang_en">English</string>
+    <string name="lang_in">Bahasa Indonesia</string>
+    <string name="theme">Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark (AMOLED)</string>
+    <string name="dynamic_color">Dynamic color</string>
+    <string name="keep_alive">Keep connection alive in background</string>
+    <string name="keep_alive_hint">Foreground service + WakeLock keeps agent tasks running with screen off</string>
+    <string name="backup_export">Export backup (JSON)</string>
+    <string name="backup_import">Import backup</string>
+    <string name="backup_exported">Backup exported</string>
+    <string name="backup_imported">Imported %1$d servers</string>
+    <string name="backup_failed">Backup failed</string>
+    <string name="share_to_opencode">Send to OpenCode</string>
+    <string name="about_title">About</string>
+    <string name="about_body">OpenCode Mobile Pro — lightweight remote client for OpenCode servers (V1/V2), with remote PTY and local shell. Reference-inspired by official OpenCode Android, OC Remote, and OpenCode Mobile.</string>
+    <string name="version_name">Version %1$s</string>
+
+    <!-- Widget -->
+    <string name="widget_name">OpenCode Status</string>
+    <string name="widget_desc">Active server and running sessions at a glance</string>
+    <string name="widget_no_server">No server</string>
+    <string name="widget_sessions">Sessions: %1$d</string>
+
+    <!-- Errors / misc -->
+    <string name="error_generic">Something went wrong</string>
+    <string name="error_network">Network error. Check connection and server URL.</string>
+    <string name="error_auth">Authentication failed. Check password/token.</string>
+    <string name="error_not_found">Not found</string>
+    <string name="refresh">Refresh</string>
+    <string name="retry">Retry</string>
+    <string name="cancel">Cancel</string>
+    <string name="ok">OK</string>
+    <string name="loading">Loading…</string>
+    <string name="search_hint">Search…</string>
+    <string name="copied">Copied to clipboard</string>
+    <string name="share_via_intent">Share to OpenCode</string>
+    <string name="queued_messages">Queued</string>
+    <string name="steering_hint">Agent is running — Steer takes effect now, Queue waits its turn</string>
+</resources>

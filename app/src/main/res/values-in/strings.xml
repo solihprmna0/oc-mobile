@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">OpenCode Mobile Pro</string>
+    <string name="app_name_short">OpenCode Pro</string>
+
+    <!-- Tabs / navigasi -->
+    <string name="tab_chat">Obrolan</string>
+    <string name="tab_sessions">Sesi</string>
+    <string name="tab_terminal">Terminal</string>
+    <string name="tab_files">Berkas</string>
+    <string name="tab_dashboard">Dasbor</string>
+    <string name="tab_settings">Setelan</string>
+
+    <!-- Status -->
+    <string name="status_connected">Terhubung</string>
+    <string name="status_disconnected">Terputus</string>
+    <string name="status_connecting">Menghubungkan…</string>
+    <string name="status_reconnecting">Menyambung ulang…</string>
+    <string name="status_offline_cache">Offline (tersimpan)</string>
+    <string name="server_switcher">Server</string>
+    <string name="no_server_selected">Belum ada server terpilih</string>
+    <string name="add_server_first">Tambahkan server untuk mulai</string>
+
+    <!-- Pairing / server -->
+    <string name="pair_hint">Tempel tautan/kode pairing dari `opencode pair --remote`, atau pindai QR</string>
+    <string name="pair_button">Pasangkan</string>
+    <string name="pair_paste_label">Tautan atau kode pairing</string>
+    <string name="pair_scan">Pindai QR</string>
+    <string name="pair_success">Berhasil dipasangkan dengan %1$s</string>
+    <string name="pair_failed">Pairing gagal. Periksa tautan/kode dan jangkauan server.</string>
+    <string name="pair_expired">Kode pairing ini sudah kedaluwarsa atau sudah dipakai.</string>
+    <string name="add_server_manual">Tambah server manual</string>
+    <string name="server_name">Nama</string>
+    <string name="server_name_hint">mis. VPS Saya</string>
+    <string name="server_url">URL Server</string>
+    <string name="server_url_hint">https://server-anda:4096 atau http://192.168.1.10:4096</string>
+    <string name="server_password">Kata sandi (OPENCODE_SERVER_PASSWORD)</string>
+    <string name="server_username">Nama pengguna</string>
+    <string name="server_add">Tambah server</string>
+    <string name="server_delete">Hapus</string>
+    <string name="server_edit">Ubah</string>
+    <string name="server_set_active">Gunakan server ini</string>
+    <string name="server_test">Uji koneksi</string>
+    <string name="server_test_ok">Koneksi OK (%1$s)</string>
+    <string name="server_test_failed">Tidak dapat menjangkau server</string>
+    <string name="servers_title">Server</string>
+    <string name="servers_empty">Belum ada server. Pasangkan atau tambahkan manual.</string>
+
+    <!-- Obrolan / composer -->
+    <string name="composer_hint">Ketik pesan untuk OpenCode… (@berkas, /perintah)</string>
+    <string name="send">Kirim</string>
+    <string name="steer">Steer</string>
+    <string name="queue">Antre</string>
+    <string name="interrupt">Hentikan</string>
+    <string name="attach">Lampirkan berkas</string>
+    <string name="voice">Input suara</string>
+    <string name="attach_image">Lampirkan gambar</string>
+    <string name="compact">Ringkas sesi (compact)</string>
+    <string name="compact_done">Sesi diringkas</string>
+    <string name="undo">Urungkan perubahan terakhir</string>
+    <string name="redo_hint">Revert commit</string>
+    <string name="models">Model</string>
+    <string name="agents">Agen</string>
+    <string name="slash_pair">Pasangkan server</string>
+    <string name="slash_new">Sesi baru</string>
+    <string name="slash_fork">Fork sesi</string>
+    <string name="slash_archive">Arsipkan sesi</string>
+    <string name="slash_diff">Lihat diff</string>
+    <string name="no_active_session">Pilih atau buat sesi</string>
+    <string name="thinking">Berpikir…</string>
+    <string name="tool_running">Berjalan…</string>
+    <string name="tool_output_expand">Tampilkan output</string>
+    <string name="tool_output_collapse">Sembunyikan output</string>
+    <string name="subagents">Sub-agen</string>
+    <string name="subagents_empty">Belum ada sesi sub-agen</string>
+    <string name="open_subagent">Buka sub-agen</string>
+    <string name="parent_session">Sesi induk</string>
+    <string name="back_to_parent">Kembali ke induk</string>
+    <string name="message_copied">Disalin</string>
+    <string name="copy_message">Salin</string>
+
+    <!-- Izin -->
+    <string name="permission_title">Izin diminta</string>
+    <string name="permission_body">Agen ingin menggunakan %1$s</string>
+    <string name="approve">Setujui</string>
+    <string name="reject">Tolak</string>
+    <string name="always_allow">Selalu izinkan</string>
+    <string name="notif_approve">Setujui</string>
+    <string name="notif_reject">Tolak</string>
+    <string name="notif_always">Selalu</string>
+    <string name="notif_permission_title">Izin tool diperlukan</string>
+    <string name="notif_permission_body">%1$s di sesi %2$s</string>
+    <string name="notif_running_title">OpenCode Mobile Pro</string>
+    <string name="notif_running_body">Terhubung ke %1$s</string>
+    <string name="permission_approved_toast">Disetujui</string>
+    <string name="permission_rejected_toast">Ditolak</string>
+
+    <!-- Sesi -->
+    <string name="sessions_empty">Belum ada sesi</string>
+    <string name="sessions_search_hint">Cari sesi…</string>
+    <string name="new_session">Sesi baru</string>
+    <string name="fork">Fork</string>
+    <string name="archive">Arsipkan</string>
+    <string name="unarchive">Pulihkan</string>
+    <string name="delete">Hapus</string>
+    <string name="export">Ekspor</string>
+    <string name="open">Buka</string>
+    <string name="session_exported">Diekspor ke unduhan</string>
+    <string name="session_deleted">Sesi dihapus</string>
+    <string name="session_archived">Sesi diarsipkan</string>
+    <string name="session_forked">Sesi di-fork</string>
+    <string name="show_archived">Tampilkan terarsip</string>
+    <string name="untitled_session">Sesi tanpa judul</string>
+    <string name="session_directory">Workspace</string>
+
+    <!-- Terminal -->
+    <string name="terminal_vps">Terminal VPS</string>
+    <string name="terminal_local">Terminal Lokal</string>
+    <string name="terminal_title_vps">Terminal Jarak Jauh (Server)</string>
+    <string name="terminal_title_local">Terminal Lokal (HP)</string>
+    <string name="terminal_connecting">Menghubungkan terminal…</string>
+    <string name="terminal_connected">Terminal terhubung</string>
+    <string name="terminal_disconnected">Terminal terputus</string>
+    <string name="terminal_reconnect">Sambungkan ulang</string>
+    <string name="terminal_clear">Bersihkan</string>
+    <string name="terminal_restart">Mulai ulang shell</string>
+    <string name="terminal_hint_local">Shell lokal di penyimpanan aplikasi. ssh/curl/ping dapat dipakai di sini.</string>
+    <string name="terminal_hint_vps">Shell terpasang ke workspace server OpenCode yang terhubung.</string>
+    <string name="terminal_local_unavailable">Shell lokal tidak tersedia di perangkat ini. Coba instal Termux untuk lingkungan Linux penuh.</string>
+    <string name="extra_keys">Tombol ekstra</string>
+    <string name="extra_keys_edit_hint">Dipisahkan koma, mis. ESC,TAB,CTRL,ALT</string>
+    <string name="terminal_theme">Tema terminal</string>
+    <string name="term_theme_catppuccin">Catppuccin</string>
+    <string name="term_theme_dracula">Dracula</string>
+    <string name="term_theme_tokyonight">Tokyo Night</string>
+    <string name="term_theme_gruvbox">Gruvbox</string>
+    <string name="pinch_zoom_hint">Cubit untuk memperbesar teks terminal</string>
+
+    <!-- Berkas -->
+    <string name="files_title">Berkas</string>
+    <string name="files_empty">Direktori kosong</string>
+    <string name="files_up">Naik satu tingkat</string>
+    <string name="file_read_failed">Tidak dapat membaca berkas</string>
+    <string name="file_save">Simpan</string>
+    <string name="file_saved">Berkas disimpan</string>
+    <string name="file_conflict_title">Berkas berubah di server</string>
+    <string name="file_conflict_body">Berkas ini diubah sejak Anda membukanya. Muat ulang sebelum menyimpan agar tidak menimpa perubahan.</string>
+    <string name="file_reload">Muat ulang</string>
+    <string name="file_overwrite">Timpa saja</string>
+    <string name="diff_title">Perubahan</string>
+    <string name="diff_empty">Tidak ada perubahan pada sesi ini</string>
+    <string name="find_hint">Cari berkas…</string>
+
+    <!-- Dasbor / penggunaan -->
+    <string name="usage_title">Analitik Token &amp; Biaya</string>
+    <string name="usage_total_cost">Total biaya</string>
+    <string name="usage_input">Token masuk</string>
+    <string name="usage_output">Token keluar</string>
+    <string name="usage_reasoning">Token penalaran</string>
+    <string name="usage_sessions">Sesi</string>
+    <string name="usage_per_model">Per model</string>
+    <string name="usage_per_day">Per hari</string>
+    <string name="range_1h">1H</string>
+    <string name="range_7h">7H</string>
+    <string name="range_30h">30H</string>
+    <string name="usage_refresh">Segarkan penggunaan</string>
+    <string name="usage_empty">Belum ada data penggunaan</string>
+
+    <!-- Setelan -->
+    <string name="settings_title">Setelan</string>
+    <string name="section_appearance">Tampilan</string>
+    <string name="section_connection">Koneksi &amp; Server</string>
+    <string name="section_terminal">Terminal</string>
+    <string name="section_data">Data &amp; Cadangan</string>
+    <string name="language">Bahasa</string>
+    <string name="lang_system">Ikuti Sistem</string>
+    <string name="lang_en">English</string>
+    <string name="lang_in">Bahasa Indonesia</string>
+    <string name="theme">Tema</string>
+    <string name="theme_system">Sistem</string>
+    <string name="theme_light">Terang</string>
+    <string name="theme_dark">Gelap (AMOLED)</string>
+    <string name="dynamic_color">Warna dinamis</string>
+    <string name="keep_alive">Jaga koneksi tetap hidup di latar</string>
+    <string name="keep_alive_hint">Layanan foreground + WakeLock menjaga tugas agen berjalan saat layar mati</string>
+    <string name="backup_export">Ekspor cadangan (JSON)</string>
+    <string name="backup_import">Impor cadangan</string>
+    <string name="backup_exported">Cadangan diekspor</string>
+    <string name="backup_imported">Mengimpor %1$d server</string>
+    <string name="backup_failed">Cadangan gagal</string>
+    <string name="share_to_opencode">Kirim ke OpenCode</string>
+    <string name="about_title">Tentang</string>
+    <string name="about_body">OpenCode Mobile Pro — klien jarak jauh ringan untuk server OpenCode (V1/V2), dengan PTY jarak jauh dan shell lokal. Terinspirasi referensi resmi OpenCode Android, OC Remote, dan OpenCode Mobile.</string>
+    <string name="version_name">Versi %1$s</string>
+
+    <!-- Widget -->
+    <string name="widget_name">Status OpenCode</string>
+    <string name="widget_desc">Server aktif dan sesi berjalan sekilas</string>
+    <string name="widget_no_server">Tidak ada server</string>
+    <string name="widget_sessions">Sesi: %1$d</string>
+
+    <!-- Eror / lain -->
+    <string name="error_generic">Terjadi kesalahan</string>
+    <string name="error_network">Eror jaringan. Periksa koneksi dan URL server.</string>
+    <string name="error_auth">Autentikasi gagal. Periksa kata sandi/token.</string>
+    <string name="error_not_found">Tidak ditemukan</string>
+    <string name="refresh">Segarkan</string>
+    <string name="retry">Coba lagi</string>
+    <string name="cancel">Batal</string>
+    <string name="ok">OK</string>
+    <string name="loading">Memuat…</string>
+    <string name="search_hint">Cari…</string>
+    <string name="copied">Disalin ke papan klip</string>
+    <string name="share_via_intent">Bagikan ke OpenCode</string>
+    <string name="queued_messages">Antrean</string>
+    <string name="steering_hint">Agen sedang berjalan — Steer berlaku sekarang, Antre menunggu giliran</string>
+</resources>

@@ -1,0 +1,19 @@
+# Build output
+*.apk
+*.aab
+.gradle/
+build/
+app/build/
+local.properties
+captures/
+
+# IDE / OS
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Signing (never commit keys)
+*.keystore
+*.jks
+keystore.properties
