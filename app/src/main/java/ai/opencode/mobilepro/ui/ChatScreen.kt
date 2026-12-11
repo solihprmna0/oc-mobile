@@ -53,6 +53,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -142,6 +143,17 @@ fun ChatScreen(vm: OpenCodeViewModel, onOpenSettings: () -> Unit = {}) {
     }
     val attachLaunch = RememberFilePickerLauncher { uris ->
         attachments = attachments + uris
+    }
+
+    // Live share/deep-link while chat is already on screen (onNewIntent path):
+    // ShareBus.onText fires into the composer; cleared on dispose.
+    DisposableEffect(Unit) {
+        ShareBus.onText = { incoming ->
+            if (incoming.isNotBlank()) {
+                composer = if (composer.isBlank()) incoming else "$composer\n$incoming"
+            }
+        }
+        onDispose { ShareBus.onText = null }
     }
 
     LaunchedEffect(Unit) {

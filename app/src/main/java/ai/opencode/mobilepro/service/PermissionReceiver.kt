@@ -13,6 +13,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import ai.opencode.mobilepro.R
 import ai.opencode.mobilepro.data.api.OpenCodeApi
 import ai.opencode.mobilepro.data.model.PermissionRequestInfo
@@ -138,9 +139,14 @@ class PermissionReceiver : BroadcastReceiver() {
                 } else {
                     R.string.permission_approved_toast
                 }
-                Toast.makeText(appContext, msgRes, Toast.LENGTH_SHORT).show()
+                // Toast needs a Looper — the scope runs on IO, so hop to Main.
+                withContext(Dispatchers.Main) {
+                    Toast.makeText(appContext, msgRes, Toast.LENGTH_SHORT).show()
+                }
             } catch (e: Exception) {
-                Toast.makeText(appContext, R.string.error_generic, Toast.LENGTH_LONG).show()
+                withContext(Dispatchers.Main) {
+                    Toast.makeText(appContext, R.string.error_generic, Toast.LENGTH_LONG).show()
+                }
             } finally {
                 resultIntent.finish()
             }

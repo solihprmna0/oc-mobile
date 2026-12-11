@@ -20,12 +20,9 @@ jobs:
           java-version: '17'
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install SDK components (API 35, build-tools, NDK, CMake)
-        run: |
-          sdkmanager --install "platforms;android-35" "build-tools;35.0.0" "platform-tools" "ndk;27.0.12077973" "cmake;3.22.1" --sdk_root=$ANDROID_SDK_ROOT
-          yes | sdkmanager --licenses --sdk_root=$ANDROID_SDK_ROOT
+        uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0 ndk;27.0.12077973 cmake;3.22.1'
 
       - name: Cache Gradle
         uses: actions/cache@v4

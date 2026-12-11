@@ -52,9 +52,10 @@ class ServerStore(private val ctx: Context) {
         val perKeys = prefs.all.keys.filter { it.startsWith("profile_") }
             .mapNotNull { prefs.getString(it, null) }
         if (perKeys.isNotEmpty()) {
-            val combined = runCatching {
-                AppJson.decodeFromString<List<ServerProfile>>("[" + perKeys.joinToString(",") + "]")
-            }.getOrDefault(emptyList())
+            // Decode per entry: one corrupted profile must not wipe the rest.
+            val combined = perKeys.mapNotNull { raw ->
+                runCatching { AppJson.decodeFromString<ServerProfile>(raw) }.getOrNull()
+            }
             if (combined.isNotEmpty()) return combined
         }
         // Legacy single-blob fallback
@@ -100,21 +101,22 @@ class ServerStore(private val ctx: Context) {
                 "settings" to AppJson.encodeToJsonElement(settings())
             )
         )
-        return AppJson.encodeToString(wrapper.jsonObject)
+        return wrapper.toString()
     }
 
     fun importJson(json: String): Int {
         return try {
-            val root = AppJson.parseToJsonElement(json).jsonObject
+            val parsed = AppJson.parseToJsonElement(json)
             // Accept either {profiles:[...],settings:{...}} or bare [...]
-            val profilesElement = root["profiles"] as? JsonArray
-                ?: (AppJson.parseToJsonElement(json) as? JsonArray)
+            val root = parsed as? JsonObject
+            val profilesElement = root?.get("profiles") as? JsonArray
+                ?: parsed as? JsonArray
                 ?: return 0
             val decoded = profilesElement.mapNotNull {
                 runCatching { AppJson.decodeFromJsonElement<ServerProfile>(it) }.getOrNull()
             }
             decoded.forEach { save(it) }
-            (root["settings"] as? JsonObject)?.let { settingsObj ->
+            (root?.get("settings") as? JsonObject)?.let { settingsObj ->
                 runCatching { AppJson.decodeFromJsonElement<AppSettings>(settingsObj) }.getOrNull()?.let { saveSettings(it) }
             }
             decoded.size

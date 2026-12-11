@@ -86,6 +86,8 @@ fun sseEvents(profile: ServerProfile, isV2: Boolean, directory: String? = null):
         delay(backoffMs)
         backoffMs = (backoffMs * 2).coerceAtMost(maxBackoffMs)
     }
+    // Runs even when the flow is cancelled mid-loop (finally of channelFlow
+    // block) — otherwise the OkHttp dispatcher threads leak on every restart.
     client.dispatcher.executorService.shutdown()
 }
 

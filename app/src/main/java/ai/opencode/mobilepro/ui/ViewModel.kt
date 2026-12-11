@@ -33,6 +33,7 @@ import ai.opencode.mobilepro.data.store.AppSettings
 import ai.opencode.mobilepro.data.store.ServerStore
 import ai.opencode.mobilepro.data.store.applyLanguage
 import ai.opencode.mobilepro.service.ConnectionService
+import ai.opencode.mobilepro.service.PermissionNotifications
 
 /**
  * Real ViewModel backing all screens. StateFlows are consumed via collectAsState().
@@ -489,6 +490,16 @@ class OpenCodeViewModel(application: Application) : AndroidViewModel(application
         val current = api ?: return
         runCatching { current.listPermissions() }.getOrNull()?.let { list ->
             _pendingPermission.value = list.firstOrNull()
+            // Surface an actionable notification (Approve/Always/Reject) so a
+            // permission asked while the app is in the background is answerable
+            // without reopening it. Best-effort: notification permission may
+            // not be granted yet on Android 13+.
+            list.firstOrNull()?.let { req ->
+                runCatching {
+                    val title = _sessions.value.firstOrNull { it.id == req.sessionID }?.title.orEmpty()
+                    PermissionNotifications.notify(getApplication(), req, title)
+                }
+            }
         }
     }
 

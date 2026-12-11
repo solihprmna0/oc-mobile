@@ -108,6 +108,17 @@ private enum class Tab(val route: String, @androidx.annotation.StringRes val lab
 @Composable
 fun AppRoot() {
     val vm: OpenCodeViewModel = viewModel()
+    // Android 13+: POST_NOTIFICATIONS must be granted at runtime, otherwise
+    // the keep-alive foreground service and permission notifications stay
+    // invisible (manifest declaration alone is not enough). Request once.
+    val notifLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { /* result is best-effort; notifications degrade silently if denied */ }
+    LaunchedEffect(Unit) {
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
+            notifLauncher.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+        }
+    }
     val settings by vm.settings.collectAsState()
     val activeProfile by vm.activeProfile.collectAsState()
     val isConnected by vm.isConnected.collectAsState()
@@ -517,9 +528,11 @@ private fun LocalTerminalPane(
         TerminalKeyBus.volumeHandler = handler
         onDispose {
             if (TerminalKeyBus.volumeHandler == handler) TerminalKeyBus.volumeHandler = null
+            // Clear the stale ref BEFORE nulling session (order matters:
+            // after `session = null` the identity check can never match).
+            if (localPtyRef == session) localPtyRef = null
             runCatching { session?.close() }
             session = null
-            if (localPtyRef == session) localPtyRef = null
         }
     }
 
